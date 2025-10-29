@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ Menu Épico de Entretenimento ⚔️</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Fonte Épica -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Roboto:wght@300&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== Estilo Base ===== */
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Roboto', sans-serif;
+            color: #f8f8f8;
+            background: radial-gradient(circle at 50% 20%, #1a1a2e, #0f0f1a 80%);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        canvas#magicCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== Conteúdo ===== */
+        .menu-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #e0b84b;
+            text-shadow: 0 0 15px #d4a017, 0 0 30px #5a3806;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #ccc;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* ===== Botões ===== */
+        .btn-epic {
+            background: linear-gradient(135deg, #3a0ca3, #7209b7);
+            border: none;
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin: 10px;
+            box-shadow: 0 0 20px rgba(114, 9, 183, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-epic:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255, 215, 100, 0.7);
+            background: linear-gradient(135deg, #7209b7, #fcbf49);
+        }
+
+        /* ===== Resultado ===== */
+        .resultado {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .resultado h2 {
+            font-family: 'Cinzel', serif;
+            color: #f0d98a;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li::before {
+            content: "🜂 ";
+            color: #fcbf49;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas mágico -->
+    <canvas id="magicCanvas"></canvas>
+
+    <div class="menu-container container" data-aos="fade-up">
+        <h1>⚔️ Menu Épico de Entretenimento ⚔️</h1>
+        <p>Escolha sua jornada:</p>
+
+        <div class="d-flex flex-wrap justify-content-center" data-aos="zoom-in" data-aos-delay="200">
+            <button class="btn btn-epic" onclick="mostrarOpcao(1)">📚 Livros</button>
+            <button class="btn btn-epic" onclick="mostrarOpcao(2)">🎬 Filmes</button>
+            <button class="btn btn-epic" onclick="mostrarOpcao(3)">📺 Séries</button>
+            <button class="btn btn-epic" onclick="mostrarOpcao(4)">🎮 Games</button>
+        
+            <!-- Botão de saída agora é um link -->
+            <a href=indexextra.html class="btn btn-epic">❌ Sair</a>
+        </div>
+         
+        <div id="resultado" class="resultado" data-aos="fade-up" data-aos-delay="400"></div>
+        </div>
+    <!-- AOS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+    </script>
+
+    <!-- Script Principal -->
+    <script>
+        function mostrarOpcao(opcao) {
+            const resultado = document.getElementById("resultado");
+            let texto = "";
+
+            switch (opcao) {
+                case 1:
+                    texto = `
+                        <h2>📚 LIVROS LENDÁRIOS</h2>
+                        <ul>
+                            <li>Duna – Frank Herbert</li>
+                            <li>Neuromancer – William Gibson</li>
+                            <li>Fundação – Isaac Asimov</li>
+                            <li>O Senhor dos Anéis – J.R.R. Tolkien</li>
+                        </ul>`;
+                    break;
+                case 2:
+                    texto = `
+                        <h2>🎬 FILMES ÉPICOS</h2>
+                        <ul>
+                            <li>O Senhor dos Anéis: O Retorno do Rei</li>
+                            <li>Gladiador</li>
+                            <li>Matrix</li>
+                            <li>Interestelar</li>
+                        </ul>`;
+                    break;
+                case 3:
+                    texto = `
+                        <h2>📺 SÉRIES MÍTICAS</h2>
+                        <ul>
+                            <li>Game of Thrones</li>
+                            <li>The Witcher</li>
+                            <li>Dark</li>
+                            <li>Stranger Things</li>
+                        </ul>`;
+                    break;
+                case 4:
+                    texto = `
+                        <h2>🎮 JOGOS LENDÁRIOS</h2>
+                        <ul>
+                            <li>The Elder Scrolls V: Skyrim</li>
+                            <li>Dark Souls III</li>
+                            <li>The Legend of Zelda: Breath of the Wild</li>
+                            <li>God of War (2018)</li>
+                        </ul>`;
+                    break;
+                case 5:
+                    texto = `<h2>👋 Sua jornada termina aqui, bravo aventureiro.</h2>`;
+                    break;
+                default:
+                    texto = `<h2>⚠️ Escolha inválida, tente novamente!</h2>`;
+            }
+
+            resultado.innerHTML = texto;
+        }
+    </script>
+
+    <!-- Canvas Mágico -->
+    <script>
+        const canvas = document.getElementById('magicCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, size, speedX, speedY, color) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.speedX = speedX;
+                this.speedY = speedY;
+                this.color = color;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 15;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 100; i++) {
+                const size = Math.random() * 2 + 1;
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const speedX = (Math.random() - 0.5) * 0.8;
+                const speedY = (Math.random() - 0.5) * 0.8;
+                const colors = ['#fcbf49', '#7209b7', '#4cc9f0', '#ffd166'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(x, y, size, speedX, speedY, color));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
